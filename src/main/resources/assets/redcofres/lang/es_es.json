@@ -51,5 +51,8 @@
   "redcofres.listas.agregado": "Agregado: %s %s",
   "redcofres.pestana.buscar": "Buscar",
   "redcofres.pestana.listas": "Listas",
-  "redcofres.pcpantalla.barra": "PC de registro · Nivel %s · %sx%s · %s contenedores"
+  "redcofres.pcpantalla.barra": "PC de registro · Nivel %s · %sx%s · %s contenedores",
+  "redcofres.fuente.todo": "Todo",
+  "redcofres.fuente.inventario": "Inventario",
+  "redcofres.fuente.cofres": "Cofres"
 }

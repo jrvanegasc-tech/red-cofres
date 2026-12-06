@@ -4,6 +4,26 @@
 
 ¿Tienes cofres por toda la base y nunca encuentras nada? Con Red de Cofres pones un **PC de registro** en tu base, vinculas tu **celular** y buscas cualquier ítem: te dice en qué cofre está, te lo marca a través de las paredes y te ilumina la casilla cuando abres el cofre.
 
+![PC de registro](docs/img/kiosco.jpg)
+
+## Capturas
+
+| Buscar en el celular | Listas de materiales | Agregar material |
+|:---:|:---:|:---:|
+| ![Buscador](docs/img/celular-buscar.jpg) | ![Lista](docs/img/lista.jpg) | ![Agregar](docs/img/agregar-material.jpg) |
+
+**El cofre se ve a través de las paredes…**
+
+![Cofre marcado](docs/img/cofre-marcado.jpg)
+
+**…y al abrirlo brilla la casilla del ítem.**
+
+![Cofre abierto](docs/img/cofre-abierto.jpg)
+
+**Buscador junto al inventario (E)**
+
+![Panel del inventario](docs/img/panel-inventario.jpg)
+
 ## Características
 
 - **PC de registro (kiosco de 2 bloques):** registra todos los contenedores a su alrededor sin que tengas que abrirlos. Funciona con cofres, cofres dobles, barriles, shulkers, tolvas, hornos y demás.
@@ -15,7 +35,7 @@
 - **Mejoras con chips:**
   - PC: nivel 1 a 4 (cubre 16, 32, 64 o 100 bloques).
   - Celular: nivel 1 a 3 (se conecta a 1, 3 o 5 PCs).
-- **Listas de materiales:** crea listas para tus granjas. El mod cuenta lo que tienes en los cofres y en el inventario, y lo completo se tacha y baja al final.
+- **Listas de materiales:** crea listas para tus granjas. El mod cuenta lo que tienes, y lo completo se tacha y baja al final. Cada lista elige qué contar: **todo**, **solo el inventario** o **solo los cofres**.
 
 ## Recetas
 

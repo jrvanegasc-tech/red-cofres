@@ -38,7 +38,7 @@ public final class ServicioListas {
             case ListasAccionPayload.CREAR -> {
                 String nombre = a.texto().trim();
                 if (nombre.isEmpty() || listas.size() >= ListasGuardadas.MAX_LISTAS) return false;
-                listas.add(new ListasGuardadas.Lista(nombre.length() > 32 ? nombre.substring(0, 32) : nombre, List.of()));
+                listas.add(new ListasGuardadas.Lista(nombre.length() > 32 ? nombre.substring(0, 32) : nombre, List.of(), ListasGuardadas.FUENTE_TODO));
                 return true;
             }
             case ListasAccionPayload.BORRAR_LISTA -> {
@@ -74,6 +74,11 @@ public final class ServicioListas {
                 entrada.manual = !entrada.manual;
                 return true;
             }
+            case ListasAccionPayload.FUENTE -> {
+                if (lista == null || a.numero() < 0 || a.numero() > 2) return false;
+                lista.fuente = a.numero();
+                return true;
+            }
             default -> {
                 return false; // PEDIR
             }
@@ -83,25 +88,37 @@ public final class ServicioListas {
     /** Arma la vista de las listas con lo que el jugador tiene (cofres de los PCs + inventario). */
     public static ListasPayload construir(ServerPlayerEntity jugador) {
         MinecraftServer server = jugador.getServer();
-        Map<Item, Integer> tengo = contar(jugador);
+        Map<Item, Integer> enCofres = contarCofres(jugador);
+        Map<Item, Integer> encima = contarInventario(jugador);
         List<ListasPayload.ListaVista> vistas = new ArrayList<>();
         for (ListasGuardadas.Lista l : ListasGuardadas.de(server).listas) {
             List<ListasPayload.EntradaVista> entradas = new ArrayList<>();
             for (ListasGuardadas.Entrada e : l.entradas) {
-                entradas.add(new ListasPayload.EntradaVista(e.item, e.cantidad, tengo.getOrDefault(e.item.getItem(), 0), e.manual));
+                Item it = e.item.getItem();
+                int tengo = switch (l.fuente) {
+                    case ListasGuardadas.FUENTE_INVENTARIO -> encima.getOrDefault(it, 0);
+                    case ListasGuardadas.FUENTE_COFRES -> enCofres.getOrDefault(it, 0);
+                    default -> encima.getOrDefault(it, 0) + enCofres.getOrDefault(it, 0);
+                };
+                entradas.add(new ListasPayload.EntradaVista(e.item, e.cantidad, tengo, e.manual));
             }
-            vistas.add(new ListasPayload.ListaVista(l.nombre, entradas));
+            vistas.add(new ListasPayload.ListaVista(l.nombre, entradas, l.fuente));
         }
         return new ListasPayload(vistas);
     }
 
-    private static Map<Item, Integer> contar(ServerPlayerEntity jugador) {
+    private static Map<Item, Integer> contarCofres(ServerPlayerEntity jugador) {
         Map<Item, Integer> mapa = new HashMap<>();
         CacheRegistro cache = CacheRegistro.de(jugador.getServer());
         cache.actualizarCargados(jugador.getServer());
         for (Resultado r : cache.todosSinRepetir()) {
             mapa.merge(r.item().getItem(), r.cantidad(), Integer::sum);
         }
+        return mapa;
+    }
+
+    private static Map<Item, Integer> contarInventario(ServerPlayerEntity jugador) {
+        Map<Item, Integer> mapa = new HashMap<>();
         for (int i = 0; i < jugador.getInventory().size(); i++) {
             sumar(mapa, jugador.getInventory().getStack(i));
         }

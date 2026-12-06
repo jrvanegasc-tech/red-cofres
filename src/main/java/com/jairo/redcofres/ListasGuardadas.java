@@ -38,18 +38,24 @@ public class ListasGuardadas extends PersistentState {
         ).apply(i, Entrada::new));
     }
 
+    /** Qué cuenta como "lo tengo" en una lista. */
+    public static final int FUENTE_TODO = 0, FUENTE_INVENTARIO = 1, FUENTE_COFRES = 2;
+
     public static final class Lista {
         public String nombre;
         public final List<Entrada> entradas;
+        public int fuente;
 
-        public Lista(String nombre, List<Entrada> entradas) {
+        public Lista(String nombre, List<Entrada> entradas, int fuente) {
             this.nombre = nombre;
             this.entradas = new ArrayList<>(entradas);
+            this.fuente = (fuente >= 0 && fuente <= 2) ? fuente : FUENTE_TODO;
         }
 
         static final Codec<Lista> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("nombre").forGetter(l -> l.nombre),
-                Entrada.CODEC.listOf().fieldOf("entradas").forGetter(l -> l.entradas)
+                Entrada.CODEC.listOf().fieldOf("entradas").forGetter(l -> l.entradas),
+                Codec.INT.optionalFieldOf("fuente", FUENTE_TODO).forGetter(l -> l.fuente)
         ).apply(i, Lista::new));
     }
 

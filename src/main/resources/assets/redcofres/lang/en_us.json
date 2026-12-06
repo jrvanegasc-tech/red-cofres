@@ -51,5 +51,8 @@
   "redcofres.listas.agregado": "Added: %s %s",
   "redcofres.pestana.buscar": "Search",
   "redcofres.pestana.listas": "Lists",
-  "redcofres.pcpantalla.barra": "Registry PC · Level %s · %sx%s · %s containers"
+  "redcofres.pcpantalla.barra": "Registry PC · Level %s · %sx%s · %s containers",
+  "redcofres.fuente.todo": "All",
+  "redcofres.fuente.inventario": "Inventory",
+  "redcofres.fuente.cofres": "Chests"
 }

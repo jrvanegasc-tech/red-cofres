@@ -20,7 +20,7 @@ public record ListasPayload(List<ListaVista> listas) implements CustomPayload {
         }
     }
 
-    public record ListaVista(String nombre, List<EntradaVista> entradas) {
+    public record ListaVista(String nombre, List<EntradaVista> entradas, int fuente) {
         public int completas() {
             int n = 0;
             for (EntradaVista e : entradas) if (e.completa()) n++;
@@ -32,6 +32,7 @@ public record ListasPayload(List<ListaVista> listas) implements CustomPayload {
         buf.writeVarInt(listas.size());
         for (ListaVista l : listas) {
             buf.writeString(l.nombre());
+            buf.writeVarInt(l.fuente());
             buf.writeVarInt(l.entradas().size());
             for (EntradaVista e : l.entradas()) {
                 ItemStack.PACKET_CODEC.encode(buf, e.item());
@@ -47,12 +48,13 @@ public record ListasPayload(List<ListaVista> listas) implements CustomPayload {
         List<ListaVista> listas = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
             String nombre = buf.readString();
+            int fuente = buf.readVarInt();
             int m = buf.readVarInt();
             List<EntradaVista> entradas = new ArrayList<>(m);
             for (int j = 0; j < m; j++) {
                 entradas.add(new EntradaVista(ItemStack.PACKET_CODEC.decode(buf), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
             }
-            listas.add(new ListaVista(nombre, entradas));
+            listas.add(new ListaVista(nombre, entradas, fuente));
         }
         return new ListasPayload(listas);
     }

@@ -312,7 +312,9 @@ public class ListasScreen extends Screen {
         ctx.getMatrices().push();
         ctx.getMatrices().translate(x, y, 0);
         ctx.getMatrices().scale(1.4f, 1.4f, 1);
-        ctx.drawText(textRenderer, textRenderer.trimToWidth(t.getString(), (int) ((x2 - x - 70) / 1.4f)), 0, 0, C_TEXTO, true);
+        // Solo se reserva espacio para las pestañas donde existen (vista de listas en el celular)
+        int reservado = (telefono && vista == Vista.LISTAS) ? 100 : 2;
+        ctx.drawText(textRenderer, textRenderer.trimToWidth(t.getString(), (int) ((x2 - x - reservado) / 1.4f)), 0, 0, C_TEXTO, true);
         ctx.getMatrices().pop();
     }
 
@@ -393,8 +395,12 @@ public class ListasScreen extends Screen {
             Text nombre = Text.literal(textRenderer.trimToWidth(l.nombre(), rx2 - rx1 - 40));
             if (terminada) nombre = nombre.copy().formatted(Formatting.STRIKETHROUGH);
             ctx.drawText(textRenderer, nombre, rx1 + 8, ry + 4, terminada ? C_GRIS : C_TEXTO, false);
-            Text sub = total == 0 ? Text.translatable("redcofres.listas.sin_materiales")
-                    : Text.translatable("redcofres.listas.progreso", listas_, total);
+            Text sub = (total == 0 ? Text.translatable("redcofres.listas.sin_materiales")
+                    : Text.translatable("redcofres.listas.progreso", listas_, total)).copy();
+            if (l.fuente() != 0) {
+                ((net.minecraft.text.MutableText) sub).append(" · ").append(Text.translatable(
+                        l.fuente() == 1 ? "redcofres.fuente.inventario" : "redcofres.fuente.cofres"));
+            }
             ctx.drawText(textRenderer, sub, rx1 + 8, ry + 14, terminada ? C_VERDE : C_GRIS, false);
             barra(ctx, rx1 + 8, ry + 24, rx2 - 22, ry + 27, total == 0 ? 0 : (float) listas_ / total, 0xFF0F1622, terminada ? C_VERDE : C_ACENTO);
             zonas.add(new Zona(rx1, ry, rx2 - 18, ry + FILA_LISTA - 3, () -> irA(Vista.DETALLE, idx)));
@@ -442,10 +448,30 @@ public class ListasScreen extends Screen {
         barra(ctx, x1, y + 2, x2 - textRenderer.getWidth(cuenta) - 6, y + 6, total == 0 ? 0 : (float) hechos / total,
                 0xFF0F1622, total > 0 && hechos == total ? C_VERDE : C_ACENTO);
         ctx.drawText(textRenderer, cuenta, x2 - textRenderer.getWidth(cuenta), y, C_GRIS, false);
-        boton(ctx, x1, y + 12, x2 - x1, 16, Text.translatable("redcofres.listas.agregar"), mx, my, 0xFF2C3E52, C_TEXTO,
+        // Qué cuenta como "lo tengo": Todo | Inventario | Cofres
+        String[] claves = {"redcofres.fuente.todo", "redcofres.fuente.inventario", "redcofres.fuente.cofres"};
+        int anchoSeg = (x2 - x1) / 3;
+        redondeado(ctx, x1, y + 11, x2, y + 25, 6, 0xFF0F1622);
+        for (int k = 0; k < 3; k++) {
+            int fuente = k;
+            int bx1 = x1 + k * anchoSeg + 1, bx2 = (k == 2 ? x2 : x1 + (k + 1) * anchoSeg) - 1;
+            boolean activa = l.fuente() == k;
+            boolean encimaSeg = mx >= bx1 && mx < bx2 && my >= y + 12 && my < y + 24 && cierre < 0;
+            if (activa) redondeado(ctx, bx1, y + 12, bx2, y + 24, 5, C_ACENTO);
+            else if (encimaSeg) redondeado(ctx, bx1, y + 12, bx2, y + 24, 5, 0xFF24344A);
+            Text tk = Text.translatable(claves[k]);
+            ctx.drawText(textRenderer, tk, (bx1 + bx2) / 2 - textRenderer.getWidth(tk) / 2, y + 14, activa ? 0xFF1A1A1A : C_GRIS, false);
+            if (!activa) zonas.add(new Zona(bx1, y + 12, bx2, y + 24, () -> {
+                enviar(ListasAccionPayload.FUENTE, listaActual, -1, fuente, "", ItemStack.EMPTY);
+                animY.clear();
+                sonido(SoundEvents.UI_BUTTON_CLICK, 1.4f);
+            }));
+        }
+
+        boton(ctx, x1, y + 29, x2 - x1, 16, Text.translatable("redcofres.listas.agregar"), mx, my, 0xFF2C3E52, C_TEXTO,
                 () -> irA(Vista.AGREGAR, listaActual));
 
-        int y0 = y + 34;
+        int y0 = y + 50;
         if (l.entradas().isEmpty()) {
             centrado(ctx, Text.translatable("redcofres.listas.vacia"), y0 + 16, C_GRIS);
             return;

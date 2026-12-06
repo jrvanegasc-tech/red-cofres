@@ -9,7 +9,7 @@ import net.minecraft.network.packet.CustomPayload;
 /** Cliente → servidor: un cambio en las listas (o solo pedirlas). */
 public record ListasAccionPayload(int accion, int lista, int entrada, int numero, String texto, ItemStack item)
         implements CustomPayload {
-    public static final int PEDIR = 0, CREAR = 1, BORRAR_LISTA = 2, AGREGAR = 3, QUITAR = 4, CANTIDAD = 5, TACHAR = 6;
+    public static final int PEDIR = 0, CREAR = 1, BORRAR_LISTA = 2, AGREGAR = 3, QUITAR = 4, CANTIDAD = 5, TACHAR = 6, FUENTE = 7;
 
     public static final Id<ListasAccionPayload> ID = new Id<>(RedCofres.id("listas_accion"));
     public static final PacketCodec<RegistryByteBuf, ListasAccionPayload> CODEC = PacketCodec.of(ListasAccionPayload::escribir, ListasAccionPayload::leer);
