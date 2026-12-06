@@ -1,4 +1,5 @@
-# Red de Cofres
+<p align="center"><img src="docs/img/banner.png" alt="Red de Cofres"></p>
+
 
 **Mod para Minecraft Java 1.21.1 (Fabric)** · [English below](#english)
 
