@@ -1,0 +1,208 @@
+{
+ "textures": {
+  "metal": "redcofres:block/kiosco_metal",
+  "oscuro": "redcofres:block/kiosco_oscuro",
+  "marco": "redcofres:block/kiosco_marco",
+  "teclado": "redcofres:block/kiosco_teclado",
+  "led": "redcofres:block/kiosco_led",
+  "particle": "redcofres:block/kiosco_metal",
+  "pantalla": "redcofres:block/kiosco_pantalla_2"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    6.5
+   ],
+   "to": [
+    11,
+    5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   },
+   "name": "columna"
+  },
+  {
+   "from": [
+    4,
+    3,
+    5
+   ],
+   "to": [
+    12,
+    5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#oscuro"
+    },
+    "south": {
+     "texture": "#oscuro"
+    },
+    "east": {
+     "texture": "#oscuro"
+    },
+    "west": {
+     "texture": "#oscuro"
+    },
+    "up": {
+     "texture": "#oscuro"
+    },
+    "down": {
+     "texture": "#oscuro"
+    }
+   },
+   "name": "soporte_teclado"
+  },
+  {
+   "from": [
+    2,
+    4.2,
+    0.5
+   ],
+   "to": [
+    14,
+    5.2,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#oscuro"
+    },
+    "south": {
+     "texture": "#oscuro"
+    },
+    "east": {
+     "texture": "#oscuro"
+    },
+    "west": {
+     "texture": "#oscuro"
+    },
+    "up": {
+     "texture": "#teclado",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#oscuro"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     5,
+     7.5
+    ],
+    "axis": "x",
+    "angle": -22.5
+   },
+   "name": "teclado"
+  },
+  {
+   "from": [
+    4.5,
+    5,
+    8
+   ],
+   "to": [
+    11.5,
+    7,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   },
+   "name": "cuello"
+  },
+  {
+   "from": [
+    1,
+    6.5,
+    7.5
+   ],
+   "to": [
+    15,
+    15.5,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pantalla",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#marco"
+    },
+    "east": {
+     "texture": "#marco"
+    },
+    "west": {
+     "texture": "#marco"
+    },
+    "up": {
+     "texture": "#marco"
+    },
+    "down": {
+     "texture": "#marco"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     6.5,
+     9
+    ],
+    "axis": "x",
+    "angle": 22.5
+   },
+   "name": "pantalla"
+  }
+ ]
+}

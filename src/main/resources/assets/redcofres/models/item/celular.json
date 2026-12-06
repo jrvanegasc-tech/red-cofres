@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "redcofres:item/celular"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "redcofres:nivel": 0.2
+      },
+      "model": "redcofres:item/celular_2"
+    },
+    {
+      "predicate": {
+        "redcofres:nivel": 0.3
+      },
+      "model": "redcofres:item/celular_3"
+    }
+  ]
+}

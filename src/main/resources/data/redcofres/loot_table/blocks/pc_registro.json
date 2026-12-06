@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "redcofres:pc_registro",
+          "functions": [
+            { "function": "minecraft:copy_state", "block": "redcofres:pc_registro", "properties": ["nivel"] }
+          ]
+        }
+      ],
+      "conditions": [
+        { "condition": "minecraft:survives_explosion" },
+        { "condition": "minecraft:block_state_property", "block": "redcofres:pc_registro", "properties": { "half": "lower" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Gradle / compilación
+.gradle/
+build/
+out/
+run/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Archivos .jar compilados (se suben en GitHub Releases, no al código)
+compilado/
+
+# Documentos internos del equipo (se quedan solo en el PC)
+CONTEXT.md
+STATUS.md
+TASKS.md
+DECISIONS.md

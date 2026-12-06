@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "redcofres",
+  "version": "${version}",
+  "name": "Red de Cofres",
+  "description": "PC de registro y celular para encontrar tus ítems en los cofres.",
+  "authors": [
+    "Jairo"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/redcofres/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.jairo.redcofres.RedCofres"
+    ],
+    "client": [
+      "com.jairo.redcofres.cliente.RedCofresCliente"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "redcofres.mixins.json"
+  ],
+  "contact": {
+    "sources": "https://github.com/jrvanegasc-tech/red-cofres",
+    "issues": "https://github.com/jrvanegasc-tech/red-cofres/issues"
+  }
+}

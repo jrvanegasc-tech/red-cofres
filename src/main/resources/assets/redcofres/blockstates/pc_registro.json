@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "facing=north,half=lower,nivel=1": {
+   "model": "redcofres:block/pc_kiosco_abajo"
+  },
+  "facing=north,half=upper,nivel=1": {
+   "model": "redcofres:block/pc_kiosco_arriba_1"
+  },
+  "facing=north,half=lower,nivel=2": {
+   "model": "redcofres:block/pc_kiosco_abajo"
+  },
+  "facing=north,half=upper,nivel=2": {
+   "model": "redcofres:block/pc_kiosco_arriba_2"
+  },
+  "facing=north,half=lower,nivel=3": {
+   "model": "redcofres:block/pc_kiosco_abajo"
+  },
+  "facing=north,half=upper,nivel=3": {
+   "model": "redcofres:block/pc_kiosco_arriba_3"
+  },
+  "facing=north,half=lower,nivel=4": {
+   "model": "redcofres:block/pc_kiosco_abajo"
+  },
+  "facing=north,half=upper,nivel=4": {
+   "model": "redcofres:block/pc_kiosco_arriba_4"
+  },
+  "facing=east,half=lower,nivel=1": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 90
+  },
+  "facing=east,half=upper,nivel=1": {
+   "model": "redcofres:block/pc_kiosco_arriba_1",
+   "y": 90
+  },
+  "facing=east,half=lower,nivel=2": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 90
+  },
+  "facing=east,half=upper,nivel=2": {
+   "model": "redcofres:block/pc_kiosco_arriba_2",
+   "y": 90
+  },
+  "facing=east,half=lower,nivel=3": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 90
+  },
+  "facing=east,half=upper,nivel=3": {
+   "model": "redcofres:block/pc_kiosco_arriba_3",
+   "y": 90
+  },
+  "facing=east,half=lower,nivel=4": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 90
+  },
+  "facing=east,half=upper,nivel=4": {
+   "model": "redcofres:block/pc_kiosco_arriba_4",
+   "y": 90
+  },
+  "facing=south,half=lower,nivel=1": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 180
+  },
+  "facing=south,half=upper,nivel=1": {
+   "model": "redcofres:block/pc_kiosco_arriba_1",
+   "y": 180
+  },
+  "facing=south,half=lower,nivel=2": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 180
+  },
+  "facing=south,half=upper,nivel=2": {
+   "model": "redcofres:block/pc_kiosco_arriba_2",
+   "y": 180
+  },
+  "facing=south,half=lower,nivel=3": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 180
+  },
+  "facing=south,half=upper,nivel=3": {
+   "model": "redcofres:block/pc_kiosco_arriba_3",
+   "y": 180
+  },
+  "facing=south,half=lower,nivel=4": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 180
+  },
+  "facing=south,half=upper,nivel=4": {
+   "model": "redcofres:block/pc_kiosco_arriba_4",
+   "y": 180
+  },
+  "facing=west,half=lower,nivel=1": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 270
+  },
+  "facing=west,half=upper,nivel=1": {
+   "model": "redcofres:block/pc_kiosco_arriba_1",
+   "y": 270
+  },
+  "facing=west,half=lower,nivel=2": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 270
+  },
+  "facing=west,half=upper,nivel=2": {
+   "model": "redcofres:block/pc_kiosco_arriba_2",
+   "y": 270
+  },
+  "facing=west,half=lower,nivel=3": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 270
+  },
+  "facing=west,half=upper,nivel=3": {
+   "model": "redcofres:block/pc_kiosco_arriba_3",
+   "y": 270
+  },
+  "facing=west,half=lower,nivel=4": {
+   "model": "redcofres:block/pc_kiosco_abajo",
+   "y": 270
+  },
+  "facing=west,half=upper,nivel=4": {
+   "model": "redcofres:block/pc_kiosco_arriba_4",
+   "y": 270
+  }
+ }
+}
