@@ -39,11 +39,10 @@
 
 ## Recetas
 
-| Ítem | Receta |
-|---|---|
-| PC de registro | Hierro · Redstone · Hierro / Panel de vidrio · Cofre · Panel de vidrio / Hierro · Hierro · Hierro |
-| Celular | Hierro · Panel de vidrio · Hierro / Hierro · Redstone · Hierro / Hierro · Perla de ender · Hierro |
-| Chip de mejora | Oro · Redstone · Oro / Redstone · Diamante · Redstone / Oro · Redstone · Oro |
+| PC de registro | Celular | Chip de mejora |
+|:---:|:---:|:---:|
+| ![Receta del PC](docs/img/receta-pc.jpg) | ![Receta del celular](docs/img/receta-celular.jpg) | ![Receta del chip](docs/img/receta-chip.jpg) |
+| 5 hierro, 1 redstone, 2 paneles de vidrio, 1 cofre | 6 hierro, 1 panel de vidrio, 1 redstone, 1 perla de ender | 4 oro, 4 redstone, 1 diamante |
 
 ## Cómo se usa
 
